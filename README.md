@@ -23,8 +23,8 @@ Next.js (App Router), React 19, TypeScript, Tailwind CSS 4, shadcn/ui (Radix), F
 Requirements: Node.js 22+ and [pnpm](https://pnpm.io).
 
 ```bash
-git clone https://github.com/<your-username>/<repo-name>.git
-cd <repo-name>
+git clone https://github.com/Plertankush/Open-Chat.git
+cd Open-Chat
 pnpm install
 pnpm dev
 ```
