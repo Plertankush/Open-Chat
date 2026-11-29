@@ -49,10 +49,10 @@ function setCookie(name: string, value: string) {
   document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=${maxAge}`;
 }
 
-/** Hint inside the empty message box. It changes with the Ask / Plan mode. */
+/** Hint inside the empty message box. It changes with the Ask / Create mode. */
 const PLACEHOLDERS: Record<AppMode, string> = {
-  ask: "Describe your idea or ask anything...",
-  plan: "Which idea should we turn into a blueprint?",
+  ask: "Ask anything...",
+  create: "What should we create?",
 };
 
 function PureMultimodalInput({

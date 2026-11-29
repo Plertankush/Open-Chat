@@ -36,20 +36,20 @@ export const PLANS: readonly Plan[] = [
     name: "Free",
     price: "$0",
     storageBytes: 500 * BYTES_PER_MB,
-    tagline: "For trying Planwise.",
+    tagline: "For trying the app.",
   },
   {
     features: [
       "150 messages per session",
       "1,500 messages per week",
       "Skills and Artifacts",
-      "Plan mode when it launches",
+      "Create mode when it launches",
     ],
     id: "pro",
     name: "Pro",
     price: "$12",
     storageBytes: 5 * BYTES_PER_GB,
-    tagline: "For one person planning products.",
+    tagline: "For one person.",
   },
   {
     features: [
@@ -61,7 +61,7 @@ export const PLANS: readonly Plan[] = [
     name: "Max",
     price: "$39",
     storageBytes: 20 * BYTES_PER_GB,
-    tagline: "For daily, heavy planning.",
+    tagline: "For daily, heavy use.",
   },
 ];
 

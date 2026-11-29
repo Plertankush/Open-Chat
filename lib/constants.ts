@@ -1,6 +1,6 @@
 export const suggestions = [
-  "Turn my app idea into clear requirements",
-  "Design the architecture for a marketplace app",
-  "List the risks in my launch plan",
-  "Build a roadmap for my MVP",
+  "Summarise this text in three points",
+  "Explain a topic in simple words",
+  "Draft a short email from my notes",
+  "Compare two options and list the pros and cons",
 ];

@@ -43,7 +43,7 @@ export type NumberFormat = (typeof NUMBER_FORMATS)[number];
 export type Preferences = {
   /** Accent colour of buttons and highlights. */
   accent: AccentName;
-  /** Show the planning cards under the composer on an empty chat. */
+  /** Show the starter cards under the composer on an empty chat. */
   showSuggestions: boolean;
   /** Show the model's reasoning block in replies. */
   showReasoning: boolean;

@@ -2,7 +2,7 @@ import { DOCUMENT_TYPES } from "./documents";
 import { getType, type ArtifactTypeDef } from "./types";
 
 /**
- * The twelve categories the person picks from, in order. This is the final list: duplicates were merged and
+ * The categories the person picks from, in order. This is the final list: duplicates were merged and
  * things that are features, not artifacts, were left out.
  */
 
@@ -27,34 +27,6 @@ export const CATEGORIES: readonly Category[] = [
     id: "business",
     ids: ["prd", "technical-specification", "research-report", "market-research", "competitor-analysis", "product-roadmap", "project-plan", "meeting-notes", "decision-log", "brd", "srs", "business-plan", "financial-model", "pricing-strategy", "proposal", "swot-analysis", "user-stories", "use-cases"],
     label: "Business, product and research",
-  },
-  {
-    id: "intelligence",
-    ids: [
-      "project-overview",
-      "project-continuity-map",
-      "decision-graph",
-      "product-dependency-graph",
-      "assumption-tracker",
-      "evidence-map",
-      "implementation-readiness",
-      "idea-map",
-      "opportunity-radar",
-      "competitor-map",
-      "feature-gap",
-      "product-dna",
-      "mvp-boundary",
-      "architecture-risk-radar",
-      "agent-timeline",
-      "build-vs-buy",
-      "product-evolution",
-      "project-export-package",
-      "project-snapshot",
-      "agent-workflow",
-      "agent-run-logs",
-      "project-change-log",
-    ],
-    label: "Planwise intelligence",
   },
 ];
 

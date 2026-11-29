@@ -1,4 +1,4 @@
-export const DEFAULT_CHAT_MODEL = "planwise/planner";
+export const DEFAULT_CHAT_MODEL = "demo/assistant";
 
 export type ModelCapabilities = {
   tools: boolean;
@@ -16,10 +16,10 @@ export type ChatModel = {
 /** The models a user can choose between. One for now; the picker hides itself until there are two. */
 export const chatModels: ChatModel[] = [
   {
-    description: "Plans software from idea to developer handoff",
+    description: "Placeholder model for the demo",
     id: DEFAULT_CHAT_MODEL,
-    name: "Planwise Planner",
-    provider: "planwise",
+    name: "Demo Assistant",
+    provider: "demo",
   },
 ];
 

@@ -22,7 +22,7 @@ import {
 
 const MODE_ICONS: Record<AppMode, IconName> = {
   ask: "blocks",
-  plan: "map",
+  create: "map",
 };
 
 type ModeMenuItemProps = {
@@ -53,7 +53,7 @@ function ModeMenuItem({ option, selected, onSelect }: ModeMenuItemProps) {
   );
 }
 
-/** The current mode with a small arrow, beside the sidebar button. Click it and a small panel lists Ask and Plan. Plan is not built yet, so it opens the coming-soon page. */
+/** The current mode with a small arrow, beside the sidebar button. Click it and a small panel lists Ask and Create. Create is not built yet, so it opens the coming-soon page. */
 function PureModeSwitcher() {
   const router = useRouter();
   const { mode, setMode } = useMode();

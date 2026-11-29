@@ -1,6 +1,6 @@
-/** Ask / Plan mode of the workspace. Kept in memory: every visit starts in Ask. */
+/** Ask / Create mode of the workspace. Kept in memory: every visit starts in Ask. */
 
-export type AppMode = "ask" | "plan";
+export type AppMode = "ask" | "create";
 
 export type ModeOption = {
   value: AppMode;
@@ -12,20 +12,20 @@ export type ModeOption = {
 };
 
 /** Page shown when someone picks a mode that is not available yet. */
-export const COMING_SOON_HREF = "/plan";
+export const COMING_SOON_HREF = "/create";
 
 export const MODE_OPTIONS: readonly ModeOption[] = [
   {
     available: true,
-    description: "Chat, find ideas, research and check if they work.",
+    description: "Chat, learn, write and research.",
     label: "Ask",
     value: "ask",
   },
   {
     available: false,
-    description: "Turn the idea you picked into a full product blueprint.",
-    label: "Plan",
-    value: "plan",
+    description: "Create documents, files and more. Coming soon.",
+    label: "Create",
+    value: "create",
   },
 ];
 

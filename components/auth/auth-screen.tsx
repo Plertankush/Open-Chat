@@ -93,7 +93,7 @@ function BrandPanel({ mode }: { mode: AuthMode }) {
           <p className="mx-auto max-w-xs text-foreground/85 text-sm">
             {mode === "register"
               ? "Complete these easy steps to register your account."
-              : "Log in to continue planning your software."}
+              : "Log in to continue."}
           </p>
         </div>
         {mode === "register" ? <StepList /> : null}

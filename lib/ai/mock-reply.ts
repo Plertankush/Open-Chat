@@ -3,8 +3,8 @@ import type { Cluster } from "@/lib/db/schema";
 import type { ResponseLanguage, ResponseLength } from "@/lib/preferences";
 
 /**
- * Placeholder assistant reply used until the Planwise planner is connected.
- * It echoes the user's idea inside a fixed planning outline so the chat UI can be built and tested.
+ * Placeholder assistant reply used until a model is connected.
+ * It echoes the user's message inside a fixed outline so the chat UI can be built and tested.
  */
 
 const MAX_IDEA_LENGTH = 120;
@@ -80,39 +80,39 @@ type Section = { title: string; bullets: readonly string[] };
 const SECTIONS: readonly Section[] = [
   {
     bullets: [
-      "Who it is for and the one problem it solves",
-      "The must-have features for a first version",
-      "What is out of scope for now",
-      "How you will know the first version works",
+      "A short restatement of what you asked",
+      "The main point in one line",
+      "What is clear and what is not",
+      "Anything that needs more detail",
     ],
-    title: "1. Requirements",
+    title: "1. Summary",
   },
   {
     bullets: [
-      "The main parts of the system and how they talk to each other",
-      "Where data lives and who can see it",
-      "What can start simple and grow later",
-      "Which parts you build and which you buy",
+      "The main ways to approach it",
+      "What each option is good at",
+      "What each option costs in time or effort",
+      "Which one fits you best",
     ],
-    title: "2. Architecture",
+    title: "2. Options",
   },
   {
     bullets: [
-      "What could block launch, and how to find out early",
-      "What depends on someone or something outside your control",
-      "What gets expensive if it grows",
-      "What users could misunderstand",
+      "What could go wrong",
+      "What depends on something outside your control",
+      "What is easy to overlook",
+      "What to double-check",
     ],
-    title: "3. Risks",
+    title: "3. Things to watch",
   },
   {
     bullets: [
-      "A first milestone small enough to finish, then what follows",
-      "What to test with real people before building more",
-      "What waits until the first version is proven",
-      "Who owns each step",
+      "A small first step you can finish today",
+      "What to try after that",
+      "What to measure or review",
+      "Who or what can help",
     ],
-    title: "4. Roadmap",
+    title: "4. Next steps",
   },
 ];
 
@@ -142,14 +142,14 @@ export function buildMockReply(
     ...(memories.length > 0 ? buildMemoryLines(memories) : []),
     ...(skills.length > 0 ? buildSkillLines(skills) : []),
     ...(language === "auto" ? [] : [`_Answer language: ${LANGUAGE_NAMES[language]}._`, ""]),
-    `Here is how I would start planning: **${subject || "your idea"}**`,
+    `Here is a sample reply about: **${subject || "your message"}**`,
     "",
     ...SECTIONS.flatMap((section) => [
       `### ${section.title}`,
       ...section.bullets.slice(0, bulletCount).map((bullet) => `- ${bullet}`),
       "",
     ]),
-    "_Preview reply. The Planwise planner is not connected yet._",
+    "_Preview reply. No model is connected yet._",
   ].join("\n");
 }
 

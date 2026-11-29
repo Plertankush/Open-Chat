@@ -9,7 +9,7 @@ import {
   subscribeMode,
 } from "@/lib/mode";
 
-/** Current Ask / Plan mode and a setter. */
+/** Current Ask / Create mode and a setter. */
 export function useMode(): ModeState & { setMode: typeof setMode } {
   const state = useSyncExternalStore(
     subscribeMode,

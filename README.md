@@ -1,13 +1,13 @@
 # Planwise
 
-Open-source frontend for an AI-powered software-planning workspace: idea to requirements, architecture blueprint, risks, roadmap and developer handoff. It plans; it does not write or run code.
+Open-source frontend for an AI chat app: chat, artifacts, clusters, library and settings. It runs fully in the browser.
 
 **[Live preview](https://plertankush.github.io/Open-Chat/)**: open it in the browser, nothing to install.
 
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/chat.png" alt="Chat with planning blocks" width="100%">
+  <img src="screenshots/chat.png" alt="Chat with rich blocks" width="100%">
 </p>
 <p align="center">
   <img src="screenshots/artifacts.png" alt="Artifacts workspace" width="49%">
@@ -19,8 +19,8 @@ Open-source frontend for an AI-powered software-planning workspace: idea to requ
 ## Features
 
 - Chat UI with history, search, quote-on-select, regenerate, branch, pin and archive
-- Ask / Plan modes, skills menu, slash commands, voice input
-- 122 rich chat block types (tables, charts, diagrams, forms, planning cards and more)
+- Ask / Create modes, skills menu, slash commands, voice input
+- 122 rich chat block types (tables, charts, diagrams, forms, cards and more)
 - Artifacts workspace: preview, edit, style, version history, review and export (Markdown, PDF, PowerPoint, SQLite and more)
 - Clusters (groups of related chats), Projects, and a file Library
 - Full settings: profile, appearance, accent colours, language and region, memory, accessibility, data export

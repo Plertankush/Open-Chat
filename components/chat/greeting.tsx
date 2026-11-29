@@ -9,12 +9,12 @@ const ENTER = { duration: 0.5, ease: [0.22, 1, 0.36, 1] } as const;
 
 const GREETINGS: Record<AppMode, { title: string; subtitle: string }> = {
   ask: {
-    subtitle: "Find ideas, research the market and check if they can work.",
-    title: "What are we exploring?",
+    subtitle: "Chat, learn, write and research.",
+    title: "What are we working on?",
   },
-  plan: {
-    subtitle: "Turn the idea you picked into a blueprint a developer can build from.",
-    title: "What are we planning?",
+  create: {
+    subtitle: "Create documents, files and more. Coming soon.",
+    title: "What are we creating?",
   },
 };
 

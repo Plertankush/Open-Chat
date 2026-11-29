@@ -56,7 +56,7 @@ function HeaderMenu({ chat, savedChatId }: { chat: Chat | null; savedChatId: str
 
 /**
  * Floating controls over the chat, no navbar strip.
- * Left: the sidebar button (phones only) and the Ask / Plan switch.
+ * Left: the sidebar button (phones only) and the Ask / Create switch.
  * Right: one pill with New chat (phones only) and the vertical 3-dot menu. The 3-dot button works from the
  * first render: a new chat gets the places-to-go menu, a saved chat gets its actions.
  */

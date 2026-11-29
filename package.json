@@ -1,7 +1,7 @@
 {
   "name": "open-chat",
   "version": "0.1.0",
-  "description": "Open-source frontend for an AI software-planning workspace: chat, artifacts, clusters, library and settings. Runs fully in the browser.",
+  "description": "Open-source frontend for an AI chat app: chat, artifacts, clusters, library and settings. Runs fully in the browser.",
   "author": "Plert",
   "license": "Apache-2.0",
   "repository": {
@@ -17,7 +17,6 @@
     "react",
     "ai",
     "chat-ui",
-    "planning",
     "frontend",
     "tailwindcss"
   ],

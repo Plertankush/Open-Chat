@@ -11,77 +11,77 @@ export type SuggestionCategory = {
 
 const ASK_CATEGORIES: SuggestionCategory[] = [
   {
-    description: "Find ideas worth building",
-    icon: "idea",
-    label: "Discover",
+    description: "Explain and teach",
+    icon: "books",
+    label: "Learn",
     prompts: [
-      "Find 10 SaaS opportunities for solo founders",
-      "Suggest AI product ideas for a niche I can reach easily",
-      "Which problems in an industry I name are still unsolved?",
-      "I have no idea yet. Ask me questions and help me find one",
+      "Explain how the internet works in simple words",
+      "Teach me the basics of a topic I name",
+      "What should I know before starting a new hobby?",
+      "Ask me questions to find out what I want to learn",
     ],
   },
   {
-    description: "Market, rivals, gaps",
+    description: "Compare and summarise",
     icon: "globe",
     label: "Research",
     prompts: [
-      "Research the market for my idea",
-      "Compare the main competitors and their weaknesses",
-      "What do customers complain about in existing solutions?",
-      "Who is the target audience and where do they spend time?",
+      "Compare two options I name and list the pros and cons",
+      "Summarise the main points of a topic",
+      "What mistakes do people often make with a task I name?",
+      "List good questions to ask before a big decision",
     ],
   },
   {
-    description: "Demand, risks, revenue",
-    icon: "checklist",
-    label: "Validate",
+    description: "Drafts and edits",
+    icon: "file",
+    label: "Write",
     prompts: [
-      "Is there real demand for my idea?",
-      "Would customers pay for this, and how much?",
-      "What are the biggest risks of this idea?",
-      "Suggest a revenue model and pricing for my product",
+      "Draft a short email from my notes",
+      "Rewrite a paragraph in a friendlier tone",
+      "Proofread my text and list the changes",
+      "Outline a short article on a topic I name",
     ],
   },
 ];
 
-const PLAN_CATEGORIES: SuggestionCategory[] = [
+const CREATE_CATEGORIES: SuggestionCategory[] = [
   {
-    description: "Scope, users, features",
-    icon: "checklist",
-    label: "Define",
+    description: "Summaries and checklists",
+    icon: "file",
+    label: "Documents",
     prompts: [
-      "Turn my chosen idea into a product definition and requirements",
-      "Who are the target users? Write personas",
-      "Break my idea down into a complete feature list",
-      "Ask me the questions you need before we plan",
+      "Create a one-page summary from my notes",
+      "Write a checklist for a task I name",
+      "Draft a short report with headings",
+      "Make a simple weekly schedule",
     ],
   },
   {
-    description: "Architecture, data, APIs",
-    icon: "blueprint",
-    label: "Design",
+    description: "Tables, diagrams, slides",
+    icon: "blocks",
+    label: "Files",
     prompts: [
-      "Design the system architecture for my product",
-      "Pick a tech stack for a small team and explain why",
-      "Draft the database model and the main APIs",
-      "What are the security and privacy risks, and how do we cover them?",
+      "Create a table from this list",
+      "Make a simple diagram of a process",
+      "Draft a short slide outline",
+      "Turn my notes into a Markdown file",
     ],
   },
   {
-    description: "Roadmap, tasks, docs",
-    icon: "flag",
-    label: "Structure",
+    description: "Scripts and pages",
+    icon: "brainCircuit",
+    label: "Code",
     prompts: [
-      "Build a development roadmap with milestones",
-      "Break the roadmap into tasks a developer can pick up",
-      "Write the product documentation for my blueprint",
-      "Review the whole blueprint and list what is still missing",
+      "Write a small script that renames files",
+      "Explain this code line by line",
+      "Suggest tests for a function",
+      "Draft a simple HTML page",
     ],
   },
 ];
 
-/** Starter cards shown under the composer. Each opens a short list of prompts. Ask and Plan have their own. */
+/** Starter cards shown under the composer. Each opens a short list of prompts. Ask and Create have their own. */
 export function getSuggestionCategories(mode: AppMode): SuggestionCategory[] {
-  return mode === "plan" ? PLAN_CATEGORIES : ASK_CATEGORIES;
+  return mode === "create" ? CREATE_CATEGORIES : ASK_CATEGORIES;
 }

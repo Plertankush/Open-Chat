@@ -205,8 +205,8 @@ export function SkillsPage() {
       )}
       <p className="px-1 text-muted-foreground text-xs">
         Pick skills in a chat with the Skills button next to the message box. Your choices
-        are saved in this browser. Preview: replies show the skills in use, but the planner
-        is not connected yet.
+        are saved in this browser. Preview: replies show the skills in use, but no model
+        is connected yet.
       </p>
 
       <SkillDetailDialog

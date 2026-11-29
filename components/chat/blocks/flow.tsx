@@ -6,7 +6,7 @@ import { CopyButton } from "./core/copy-button";
 import { LabeledList, Pill } from "./core/labeled-list";
 import { Rich } from "./core/rich";
 
-const FROM = { artifact: "Artifact", ask: "Ask", plan: "Plan" } as const;
+const FROM = { artifact: "Artifact", ask: "Ask", plan: "Create" } as const;
 
 export function HandoffSummaryBlock({ block }: { block: BlockOf<"handoff-summary"> }) {
   return (

@@ -2,7 +2,7 @@ import type { ArtifactFamily } from "./family";
 import { type ArtifactStyle, normalizeStyle } from "./style";
 
 /**
- * Designs a style for one artifact. This is the stand-in for the planner model: until a model is connected, it makes a look that is
+ * Designs a style for one artifact. This is the stand-in for a model: until a model is connected, it makes a look that is
  * different for each artifact (from its title, type and a seed) instead of choosing from a list. The model will fill the same
  * `ArtifactStyle` object, and the same checks in `style.ts` apply to whatever it writes.
  */

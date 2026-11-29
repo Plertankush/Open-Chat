@@ -2,18 +2,18 @@ import type { IconName } from "@/components/icons/icon-paths";
 import type { CustomSkill, Preferences } from "@/lib/preferences";
 
 export const SKILL_CATEGORIES = [
-  "Research & Analysis",
-  "Business & Strategy",
-  "Product & Planning",
-  "Design & UX",
-  "Engineering & Development",
-  "Testing & Quality",
+  "Writing",
+  "Research",
+  "Learning",
+  "Productivity",
+  "Coding",
+  "Data",
   "Other",
 ] as const;
 
 export type SkillCategory = (typeof SKILL_CATEGORIES)[number];
 
-/** A kind of work Planwise can do, as shown on the Skills page and in the chat picker. */
+/** A kind of work the assistant can do, as shown on the Skills page and in the chat picker. */
 export type Skill = {
   id: string;
   category: SkillCategory;
@@ -34,46 +34,46 @@ export type Skill = {
 
 /** What every skill of a category does, step by step. */
 const STEPS_BY_CATEGORY: Record<SkillCategory, string[]> = {
-  "Business & Strategy": [
-    "Read your idea, customers and goals",
-    "Compare the realistic options",
-    "Pick the one that fits and explain why",
-    "List the numbers and assumptions to check",
-  ],
-  "Design & UX": [
-    "Read what the product must help people do",
-    "Map the screens, states and flows",
-    "Check clarity, consistency and access",
+  Coding: [
+    "Read the code and what it should do",
+    "Find the parts that matter",
+    "Explain or check each part",
     "List the problems and the fixes",
   ],
-  "Engineering & Development": [
-    "Read the requirements and limits",
-    "Break the system into parts",
-    "Describe how the parts connect and what each owns",
-    "List risks and open questions",
+  Data: [
+    "Read the data and what you want from it",
+    "Look for gaps, errors and patterns",
+    "Pick the clearest way to show or fix it",
+    "Return the result with a short note",
+  ],
+  Learning: [
+    "Read the topic and your level",
+    "Break it into small parts",
+    "Explain each part with an example",
+    "Check what you understood",
   ],
   Other: [
     "Read your request and your instructions",
     "Do the work the skill describes",
     "Return the result in the shape you asked for",
   ],
-  "Product & Planning": [
-    "Read the idea and the people it is for",
-    "Turn it into clear, testable statements",
-    "Order the work by value and effort",
-    "Mark what is in and out of the first version",
+  Productivity: [
+    "Read what you need to get done",
+    "Sort it by importance and time",
+    "Turn it into clear steps or notes",
+    "Mark what is left open",
   ],
-  "Research & Analysis": [
-    "Read your idea and what you already know",
+  Research: [
+    "Read your question and what you already know",
     "Collect and compare what matters",
-    "Separate facts from assumptions",
+    "Separate facts from guesses",
     "Summarise the findings and the questions left",
   ],
-  "Testing & Quality": [
-    "Read what is being built or changed",
-    "Decide what could go wrong and how to check it",
-    "Write the checks in order of importance",
-    "Report the gaps and the fixes",
+  Writing: [
+    "Read your text or notes and the tone you want",
+    "Draft or fix the text",
+    "Check clarity and tone",
+    "Return the result and a list of changes",
   ],
 };
 
@@ -89,36 +89,29 @@ type SkillRow = readonly [
 ];
 
 const SKILL_ROWS: readonly SkillRow[] = [
-  ["idea-validation", "Idea Validation", "Research & Analysis", "idea", "Tests if an idea has a real problem, a real buyer and a way to win.", "Your idea; Who it is for", "Verdict; Strongest and weakest points; What to test first"],
-  ["competitor-research", "Competitor Research", "Research & Analysis", "microscope", "Finds the competitors and shows where each one is strong or weak.", "Your idea or market", "Competitor table; Gaps you can use"],
-  ["market-research", "Market Research", "Research & Analysis", "chart", "Sizes the market and shows how it is changing.", "Market or product area; Region", "Market summary; Trends; Open questions"],
-  ["customer-research", "Customer Research", "Research & Analysis", "eye", "Describes who the customers are, what they struggle with and how they decide.", "Target customer; What they do today", "Customer profiles; Pain points; Interview questions"],
-  ["industry-analysis", "Industry Analysis", "Research & Analysis", "layers", "Explains how an industry works: players, rules, costs and risks.", "Industry name", "Industry map; Key forces; Risks"],
-  ["opportunity-discovery", "Opportunity Discovery", "Research & Analysis", "search", "Finds gaps and unmet needs worth building for.", "A topic or audience", "Ranked opportunities; Why each one matters"],
-  ["risk-review", "Risk Review", "Research & Analysis", "shield", "Lists what can go wrong in the plan and how to reduce each risk.", "Your plan or idea", "Risk list; Likelihood and impact; Ways to reduce each risk"],
-  ["business-model-design", "Business Model Design", "Business & Strategy", "blocks", "Shapes who pays, for what, and how the business earns.", "Idea; Customers", "Business model outline; Revenue streams; Costs"],
-  ["pricing-strategy", "Pricing Strategy", "Business & Strategy", "list", "Compares pricing options and proposes plans and prices.", "Product; Customers; Costs", "Pricing options; Suggested plans; Assumptions"],
-  ["go-to-market", "Go-to-Market Strategy", "Business & Strategy", "flag", "Plans how the first customers will find and choose the product.", "Product; Target customer", "Launch plan; Channels; First milestones"],
-  ["revenue-analysis", "Revenue Analysis", "Business & Strategy", "chart", "Models how revenue could grow and what drives it.", "Prices; Customer estimates", "Revenue scenarios; Key drivers; Assumptions to check"],
-  ["business-planning", "Business Planning", "Business & Strategy", "books", "Pulls the idea, market and money into one plan.", "Idea; Goals", "Plan outline; Milestones; Resources needed"],
-  ["requirements-writing", "Requirements Writing", "Product & Planning", "checklist", "Turns an idea into clear, testable requirements.", "Your idea; Users", "Requirement list; Out-of-scope list"],
-  ["prd-writer", "Product Specification", "Product & Planning", "file", "Writes a product requirements document from your answers.", "Idea; Requirements", "Product requirements document"],
-  ["ux-flow-planning", "User Journey Design", "Product & Planning", "shapes", "Maps the steps a person takes from first visit to goal.", "User type; Goal", "Journey map; Pain points; Moments that matter"],
-  ["feature-prioritization", "Feature Prioritization", "Product & Planning", "list", "Ranks features by value, effort and risk.", "Feature list; Goals", "Ranked list; What goes in the first version"],
-  ["roadmap-builder", "Roadmap Planning", "Product & Planning", "map", "Orders the work into an MVP and the releases after it.", "Features; Team size or time", "MVP scope; Release plan"],
-  ["ui-ux-analysis", "UI/UX Analysis", "Design & UX", "palette", "Reviews a design idea for clarity, consistency and ease of use.", "Screens or a description", "Findings; Fixes in order of importance"],
-  ["design-system-planning", "Design System Planning", "Design & UX", "layers", "Plans colours, type, spacing and components so the product stays consistent.", "Brand direction; Platforms", "Token list; Component list; Rules"],
-  ["wireframe-planning", "Wireframe Planning", "Design & UX", "dashboard", "Lists the screens and what each one contains.", "Features; User flow", "Screen list; Layout notes per screen"],
-  ["accessibility-review", "Accessibility Review", "Design & UX", "eye", "Checks the plan against common accessibility needs.", "Screens or a description", "Issues by severity; Fixes"],
-  ["architecture-design", "Architecture Design", "Engineering & Development", "blueprint", "Describes the main parts of the system and how they talk to each other.", "Requirements; Limits", "Architecture outline; Data flow; Decisions and trade-offs"],
-  ["database-design", "Database Design", "Engineering & Development", "database", "Plans the data: tables, fields and how they relate.", "Features; Data you handle", "Entity list; Relationships; Notes on access"],
-  ["api-design", "API Design", "Engineering & Development", "code", "Plans the endpoints, inputs and outputs of an interface.", "Features; Clients", "Endpoint list; Request and response shapes"],
-  ["code-planning", "Code Planning", "Engineering & Development", "brainCircuit", "Plans how to structure the code before anyone writes it.", "Architecture; Stack", "Folder and module plan; Build order"],
-  ["implementation-planning", "Technical Implementation Planning", "Engineering & Development", "checklist", "Breaks the build into tasks in a sensible order.", "Architecture; Team", "Task list; Order and dependencies"],
-  ["code-review", "Code Review", "Testing & Quality", "code", "Reviews code you paste for bugs, clarity and structure.", "The code; What it should do", "Findings by severity; Suggested changes"],
-  ["qa-planning", "QA Planning", "Testing & Quality", "check", "Plans what to test, how, and when.", "Features; Risks", "Test plan; Coverage by area"],
-  ["test-case-generation", "Test Case Generation", "Testing & Quality", "checklist", "Writes test cases from requirements.", "Requirements", "Test cases with expected results"],
-  ["security-review", "Security Review", "Testing & Quality", "lock", "Looks for security weaknesses in the plan or design.", "Architecture or plan", "Weaknesses by severity; Fixes"],
+  ["summarize", "Summarize", "Writing", "file", "Shortens a long text and keeps the main points.", "Text or a link; Preferred length", "Short summary; Key points"],
+  ["proofread", "Proofread", "Writing", "check", "Fixes spelling, grammar and unclear sentences.", "Your text; Tone", "Corrected text; List of changes"],
+  ["rewrite-tone", "Rewrite in a Tone", "Writing", "file", "Rewrites a text to sound formal, friendly or plain.", "Your text; Target tone", "Rewritten text"],
+  ["email-draft", "Email Draft", "Writing", "file", "Writes a clear email from a few notes.", "Notes; Who it is for", "Subject line; Email body"],
+  ["post-outline", "Outline a Post", "Writing", "list", "Turns a topic into an outline with headings.", "Topic; Audience", "Outline with headings"],
+  ["fact-check", "Fact Check", "Research", "shield", "Separates claims that can be checked from opinions.", "Text or claims", "Claims with notes on what to verify"],
+  ["compare-options", "Compare Options", "Research", "blocks", "Lines up choices side by side with pros and cons.", "Options; What matters to you", "Comparison table; Short recommendation"],
+  ["topic-overview", "Topic Overview", "Research", "microscope", "Gives a short map of a topic and where to read more.", "Topic", "Overview; Questions worth asking"],
+  ["explain-simply", "Explain Simply", "Learning", "idea", "Explains a hard topic in plain words.", "Topic; Your level", "Plain explanation; Example"],
+  ["study-guide", "Study Guide", "Learning", "books", "Turns notes into key terms and practice questions.", "Notes or a chapter", "Key terms; Practice questions"],
+  ["quiz-me", "Quiz Me", "Learning", "checklist", "Asks questions on a topic and checks the answers.", "Topic; Number of questions", "Questions; Answer notes"],
+  ["meeting-notes", "Meeting Notes", "Productivity", "list", "Turns a messy transcript into notes and action items.", "Transcript or notes", "Summary; Action items"],
+  ["task-breakdown", "Task Breakdown", "Productivity", "checklist", "Splits a big task into small steps.", "The task; Deadline", "Ordered steps"],
+  ["day-schedule", "Day Schedule", "Productivity", "dashboard", "Fits tasks into a realistic day.", "Tasks; Free hours", "Time-blocked schedule"],
+  ["brainstorm", "Brainstorm", "Productivity", "idea", "Gives many ideas on a topic, then narrows them.", "Topic; Limits", "Idea list; Top picks"],
+  ["explain-code", "Explain Code", "Coding", "brainCircuit", "Explains what a piece of code does, step by step.", "Code", "Plain explanation"],
+  ["code-review", "Code Review", "Coding", "eye", "Points out bugs, risks and unclear parts in code.", "Code; What it should do", "List of issues; Suggested fixes"],
+  ["debug-help", "Debug Help", "Coding", "shield", "Finds likely causes of an error message.", "Error message; Code", "Likely causes; Things to try"],
+  ["test-ideas", "Test Ideas", "Coding", "check", "Lists test cases for a function or feature.", "Code or a description", "Test case list"],
+  ["security-basics", "Security Basics", "Coding", "lock", "Looks for common security mistakes in code.", "Code", "Weak spots; Fixes"],
+  ["clean-table", "Clean a Table", "Data", "dashboard", "Suggests fixes for messy rows and columns.", "A table; What it is for", "Cleaning steps"],
+  ["chart-ideas", "Chart Ideas", "Data", "chart", "Suggests the clearest chart for your data.", "Data; Question to answer", "Chart suggestions"],
+  ["sql-helper", "SQL Helper", "Data", "file", "Writes a query from a plain description.", "Table names; What you want", "SQL query; Short explanation"],
 ];
 
 const splitList = (text: string) =>
@@ -177,6 +170,6 @@ export function resolveActiveSkills(
     .filter((skill): skill is Skill => skill !== undefined && isSkillEnabled(skill, preferences));
 }
 
-/** Limits that apply to every skill. Planwise plans and analyses; it does not run code or outside tools. */
+/** Limits that apply to every skill. */
 export const SKILL_LIMITATIONS =
-  "Skills guide the planning work only. They do not write or run code, call outside tools or change your systems. Preview: the planner is not connected yet, so replies show the skills in use but not real analysis.";
+  "Skills guide how a reply is written. They do not run code, call outside tools or change your files. Preview: no model is connected yet, so replies show the skills in use but not real results.";

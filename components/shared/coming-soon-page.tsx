@@ -5,7 +5,7 @@ import { Button } from "@/components/ui/button";
 import { getAvatarSrc } from "@/lib/avatars";
 
 type ComingSoonPageProps = {
-  /** Headline, for example "Plan mode is on its way". */
+  /** Headline, for example "Create mode is on its way". */
   title: string;
   /** One or two sentences about what will live here. */
   description: string;
@@ -13,7 +13,7 @@ type ComingSoonPageProps = {
   avatar: number;
 };
 
-/** Full page for a feature that is not built yet. Plan and Projects both open it. */
+/** Full page for a feature that is not built yet. Create and Projects both open it. */
 export function ComingSoonPage({
   title,
   description,

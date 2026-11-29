@@ -11,7 +11,7 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   description:
-    "AI-powered deep software planning: from idea to requirements, architecture, risks, roadmap and developer handoff.",
+    "A frontend for AI chat: chat, artifacts, clusters, library and settings.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
   ),
