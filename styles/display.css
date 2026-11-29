@@ -1,0 +1,59 @@
+/*
+ * Display settings from Settings > Appearance and Accessibility.
+ * AppearanceSync puts the choices on <html> as data attributes. Medium and the default values need no rule.
+ * These rules sit outside the Tailwind layers on purpose, so they win over the utility classes.
+ */
+
+/* Text size of the whole interface: every rem in Tailwind scales with the root size. */
+html[data-text-size="small"] {
+  font-size: 15px;
+}
+
+html[data-text-size="large"] {
+  font-size: 17.5px;
+}
+
+/* Text size of chat messages and of code inside them. */
+html[data-chat-text="small"] .message-content {
+  font-size: 0.8125rem;
+}
+
+html[data-chat-text="large"] .message-content {
+  font-size: 1rem;
+}
+
+html[data-code-text="small"] .message-content :is(pre, code) {
+  font-size: 0.75rem;
+}
+
+html[data-code-text="large"] .message-content :is(pre, code) {
+  font-size: 0.9375rem;
+}
+
+/* Compact density: messages sit closer together. */
+html[data-density="compact"] .chat-messages {
+  gap: 0.75rem;
+}
+
+/* Reduce motion: animations and transitions finish at once. */
+html[data-reduce-motion="true"] *,
+html[data-reduce-motion="true"] *::before,
+html[data-reduce-motion="true"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+/* Higher contrast: grey text becomes full strength and borders get stronger. */
+html[data-contrast="high"] {
+  --muted-foreground: var(--foreground);
+  --border: color-mix(in oklab, var(--foreground) 55%, transparent);
+  --input: color-mix(in oklab, var(--foreground) 55%, transparent);
+}
+
+/* Visible focus indicators: a clear ring around whatever the keyboard has selected. */
+html[data-focus="visible"] :focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}

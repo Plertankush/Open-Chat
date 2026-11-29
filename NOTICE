@@ -1,0 +1,21 @@
+Planwise
+Copyright 2026 <YOUR NAME> and Planwise contributors
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+This product includes software developed by third parties:
+
+  * vercel/ai-chatbot (Apache-2.0), Copyright 2024 Vercel, Inc.
+    https://github.com/vercel/ai-chatbot
+    The chat UI, sidebar history and artifacts panel started from this template.
+    The files were modified for this project.
+
+  * Zola (Apache-2.0) and prompt-kit (MIT), by ibelick
+    https://github.com/ibelick/zola
+    https://github.com/ibelick/prompt-kit
+    Some interface patterns follow their UX. The components here are written from scratch.
+
+See THIRD_PARTY_NOTICES.md for the npm dependencies that are used or loaded at runtime.
+
+The name "Planwise" and its logo are not covered by the Apache License
+(see section 6 of the License): you may not use them to suggest that your fork is the official project.

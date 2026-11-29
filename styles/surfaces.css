@@ -1,0 +1,95 @@
+/*
+ * Flat (2D) surfaces: solid fills, no gradients, no shadows, no outlines on buttons.
+ * Colours come from the tokens in app/globals.css (and styles/accents.css for the accent colours),
+ * so light and dark share one set of rules.
+ * Rule of thumb: raised = can be pressed, well = holds content you type into, dock = a group of choices.
+ */
+@layer components {
+  /* Raised control: secondary buttons, icon buttons, chips. */
+  .raised {
+    background: var(--raise-bg);
+    color: var(--foreground);
+  }
+
+  /* Primary control: the one action on screen (send, confirm, switch that is on). */
+  .raised-primary {
+    background: var(--primary-bg);
+    color: var(--primary-foreground);
+  }
+
+  .raised,
+  .raised-primary {
+    transition:
+      transform 0.12s var(--ease-smooth),
+      filter 0.15s var(--ease-smooth);
+  }
+
+  .raised:hover,
+  .raised-primary:hover {
+    filter: brightness(var(--hover-brightness));
+  }
+
+  .raised:active,
+  .raised-primary:active {
+    transform: scale(0.97);
+  }
+
+  /* Raised card: suggestion tiles, panels, popovers. */
+  .raised-card {
+    background: var(--card-bg);
+    box-shadow: var(--card-shadow);
+  }
+
+  /* Well: text fields and switch tracks. */
+  .well {
+    background: var(--well-bg);
+  }
+
+  /* Brand glow: soft brand-coloured light that rises from the bottom edge (empty chat) or falls from the top (login). */
+  .brand-glow {
+    position: absolute;
+    pointer-events: none;
+    background: var(--brand-glow);
+    -webkit-mask-image: linear-gradient(to top, black, transparent);
+    mask-image: linear-gradient(to top, black, transparent);
+  }
+
+  .brand-glow[data-origin="top"] {
+    transform: scaleY(-1);
+  }
+
+  /* Dock: a flat capsule with a few choices, the active one is a lighter segment (see components/ui/pill-dock.tsx). */
+  .dock {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.125rem;
+    padding: 0.25rem;
+    border-radius: 999px;
+    background: var(--dock-bg);
+  }
+
+  .dock__item {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.25rem;
+    padding: 0 1.25rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--muted-foreground);
+    transition:
+      color 0.15s var(--ease-smooth),
+      background 0.15s var(--ease-smooth);
+  }
+
+  .dock__item:hover {
+    color: var(--foreground);
+  }
+
+  .dock__item[aria-checked="true"] {
+    background: var(--dock-active-bg);
+    color: var(--foreground);
+  }
+}

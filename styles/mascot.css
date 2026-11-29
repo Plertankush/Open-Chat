@@ -1,0 +1,155 @@
+/*
+ * Loader animations (components/brand/mascot.tsx). Each animation is a set of classes, one per part.
+ * jump: the loading loop. The orb squashes, jumps, lands and squashes again; its shadow follows the jump.
+ * fly: the orb dashes to the right, trembles a little, and flat speed lines streak behind it.
+ * Everything stops when the person asks for reduced motion.
+ */
+
+.mascot-jump,
+.mascot-jump-shadow {
+  animation-duration: 1.3s;
+  animation-iteration-count: infinite;
+}
+
+.mascot-fly {
+  animation-duration: 0.11s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.mascot-fly-line {
+  animation-duration: 0.55s;
+  animation-iteration-count: infinite;
+  animation-timing-function: linear;
+}
+
+.mascot-jump {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+  animation-name: mascot-jump;
+}
+
+.mascot-jump-shadow {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation-name: mascot-jump-shadow;
+}
+
+.mascot-fly {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+  animation-name: mascot-fly;
+}
+
+/* Each line grows out from its right end, so it reads as a streak, and is cut from the right. */
+.mascot-fly-line {
+  transform-box: fill-box;
+  transform-origin: 100% 50%;
+  animation-name: mascot-fly-line;
+}
+
+@keyframes mascot-jump {
+  0%,
+  100% {
+    transform: translateY(0) scale(1, 1);
+  }
+  14% {
+    transform: translateY(0) scale(1.12, 0.82);
+    animation-timing-function: ease-out;
+  }
+  34% {
+    transform: translateY(-20px) scale(0.92, 1.14);
+    animation-timing-function: ease-out;
+  }
+  50% {
+    transform: translateY(-26px) scale(1, 1.02);
+    animation-timing-function: ease-in;
+  }
+  68% {
+    transform: translateY(-4px) scale(0.95, 1.08);
+    animation-timing-function: ease-in;
+  }
+  76% {
+    transform: translateY(0) scale(1.14, 0.8);
+    animation-timing-function: ease-out;
+  }
+  88% {
+    transform: translateY(0) scale(0.98, 1.04);
+  }
+}
+
+@keyframes mascot-jump-shadow {
+  0%,
+  100% {
+    transform: scaleX(1);
+    opacity: 0.18;
+  }
+  14%,
+  76% {
+    transform: scaleX(1.1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: scaleX(0.5);
+    opacity: 0.05;
+  }
+}
+
+/* Flying: the orb is held at a forward lean and only trembles, as if pushed by speed. */
+@keyframes mascot-fly {
+  0% {
+    transform: rotate(14deg) translate(0, 0);
+  }
+  50% {
+    transform: rotate(14deg) translate(0.7px, -0.6px);
+  }
+  100% {
+    transform: rotate(14deg) translate(0, 0);
+  }
+}
+
+/* A speed line shoots out, streaks to the left and fades. */
+@keyframes mascot-fly-line {
+  0% {
+    transform: translateX(8px) scaleX(0.15);
+    opacity: 0;
+  }
+  25% {
+    transform: translateX(2px) scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(-9px) scaleX(0.7);
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mascot-jump,
+  .mascot-jump-shadow,
+  .mascot-fly,
+  .mascot-fly-line {
+    animation: none;
+  }
+}
+
+/* First-visit splash: a bar that fills while the app warms up behind it. */
+@keyframes splash-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+.splash-progress {
+  transform-origin: left center;
+  animation: splash-progress var(--splash-duration, 3s) cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .splash-progress {
+    animation-duration: 0.01s;
+  }
+}

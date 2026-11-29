@@ -1,0 +1,22 @@
+/*
+ * Accent colour (Settings > Appearance > Accent color): Black / White (default), Orange or Orange gradient.
+ * It changes the primary colour (main buttons, switches that are on). `AppearanceSync` sets `data-accent`
+ * on <html>. The selector `html[data-accent]` is more specific than `:root` and `.dark`, so it wins.
+ * The tokens `--brand` and `--brand-gradient` are defined in app/globals.css.
+ */
+
+html[data-accent="orange"] {
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
+  --primary-bg: var(--brand);
+}
+
+html[data-accent="gradient"] {
+  --primary: var(--brand);
+  --primary-foreground: var(--brand-foreground);
+  --sidebar-primary: var(--brand);
+  --sidebar-primary-foreground: var(--brand-foreground);
+  --primary-bg: var(--brand-gradient);
+}

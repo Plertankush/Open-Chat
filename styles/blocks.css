@@ -1,0 +1,54 @@
+/*
+ * Chat blocks: tone colours and small shared rules.
+ * A block sets `data-tone="info|success|warning|danger|neutral"` and uses the `tone-*` classes below.
+ * Tone is always repeated in text or an icon, so colour is never the only signal.
+ */
+:root {
+  --tone-neutral: var(--muted-foreground);
+  --tone-info: var(--foreground);
+  --tone-success: #1f8a4c;
+  --tone-warning: var(--brand);
+  --tone-danger: var(--destructive);
+}
+
+.dark {
+  --tone-success: #4cc27f;
+}
+
+@layer components {
+  [data-tone] {
+    --tone: var(--tone-neutral);
+  }
+
+  [data-tone="info"] {
+    --tone: var(--tone-info);
+  }
+
+  [data-tone="success"] {
+    --tone: var(--tone-success);
+  }
+
+  [data-tone="warning"] {
+    --tone: var(--tone-warning);
+  }
+
+  [data-tone="danger"] {
+    --tone: var(--tone-danger);
+  }
+
+  .tone-text {
+    color: var(--tone);
+  }
+
+  .tone-bar {
+    border-left: 3px solid var(--tone);
+  }
+
+  .tone-fill {
+    background: color-mix(in srgb, var(--tone) 10%, transparent);
+  }
+
+  .tone-solid {
+    background: var(--tone);
+  }
+}
