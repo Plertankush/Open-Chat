@@ -11,7 +11,7 @@ export function isAvatarId(value: unknown): value is number {
 }
 
 export function getAvatarSrc(_id?: number): string {
-  return "/avatar.svg";
+  return `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/avatar.svg`;
 }
 
 export function pickRandomAvatar(): number {

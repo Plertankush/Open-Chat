@@ -51,9 +51,3 @@ html[data-contrast="high"] {
   --border: color-mix(in oklab, var(--foreground) 55%, transparent);
   --input: color-mix(in oklab, var(--foreground) 55%, transparent);
 }
-
-/* Visible focus indicators: a clear ring around whatever the keyboard has selected. */
-html[data-focus="visible"] :focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
-}

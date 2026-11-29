@@ -48,11 +48,6 @@ export function AccessibilitySection() {
           prefKey="highContrast"
           title="High contrast"
         />
-        <SettingsToggle
-          description="Show a clear ring around the item you reach with the keyboard."
-          prefKey="focusIndicators"
-          title="Focus indicators"
-        />
       </SettingsSection>
 
       <SettingsSection description="Shortcuts that work today. They cannot be changed yet." title="Keyboard shortcuts">

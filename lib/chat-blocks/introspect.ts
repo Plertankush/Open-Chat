@@ -14,6 +14,52 @@ const child = (def: Def, key: string) => def[key] as z.ZodType;
 
 const HEX_COLOR = "#336699";
 
+type Constraints = { maximum?: number; minimum?: number; patterns: Set<RegExp> };
+
+/**
+ * The limits of a string, number or array: its smallest and largest value or length, and its patterns.
+ * Zod keeps these in `bag` in some versions and only in the list of checks in others, so both are read.
+ */
+function constraintsOf(schema: z.ZodType): Constraints {
+  const { bag = {}, def } = parts(schema);
+  const result: Constraints = {
+    maximum: typeof bag.maximum === "number" ? bag.maximum : undefined,
+    minimum: typeof bag.minimum === "number" ? bag.minimum : undefined,
+    patterns: new Set((bag.patterns as ReadonlySet<RegExp> | undefined) ?? []),
+  };
+  const raise = (value: number) => {
+    result.minimum = result.minimum === undefined ? value : Math.max(result.minimum, value);
+  };
+  const lower = (value: number) => {
+    result.maximum = result.maximum === undefined ? value : Math.min(result.maximum, value);
+  };
+  for (const check of (def.checks as { _zod?: { def: Def }; def?: Def }[] | undefined) ?? []) {
+    const info = (check._zod?.def ?? check.def ?? check) as Record<string, unknown>;
+    switch (info.check) {
+      case "min_length":
+        raise(Number(info.minimum));
+        break;
+      case "max_length":
+        lower(Number(info.maximum));
+        break;
+      case "greater_than":
+        raise(Number(info.value) + (info.inclusive === false ? 1 : 0));
+        break;
+      case "less_than":
+        lower(Number(info.value) - (info.inclusive === false ? 1 : 0));
+        break;
+      case "string_format":
+        if (info.pattern instanceof RegExp) {
+          result.patterns.add(info.pattern);
+        }
+        break;
+      default:
+        break;
+    }
+  }
+  return result;
+}
+
 /** The text a string field must start with to match its pattern, for the few patterns the schemas use. */
 function patternSample(patterns: ReadonlySet<RegExp>): string {
   const [pattern] = [...patterns];
@@ -31,18 +77,16 @@ export type SampleOptions = {
 /** A valid value for the schema. Arrays get one item when their items can be built, so nested shapes are exercised too. */
 export function sampleValue(schema: z.ZodType, options: SampleOptions = {}): unknown {
   const def = defOf(schema);
-  const bag = parts(schema).bag ?? {};
   switch (def.type) {
     case "string": {
-      const patterns = bag.patterns as ReadonlySet<RegExp> | undefined;
-      if (patterns && patterns.size > 0) {
+      const { minimum, patterns } = constraintsOf(schema);
+      if (patterns.size > 0) {
         return patternSample(patterns);
       }
-      return "x".repeat(Math.max(1, Number(bag.minimum ?? 1)));
+      return "x".repeat(Math.max(1, Number(minimum ?? 1)));
     }
     case "number": {
-      const minimum = typeof bag.minimum === "number" ? bag.minimum : undefined;
-      const maximum = typeof bag.maximum === "number" ? bag.maximum : undefined;
+      const { maximum, minimum } = constraintsOf(schema);
       const value = Math.max(minimum ?? 1, 1);
       return maximum === undefined ? value : Math.min(value, maximum);
     }
@@ -70,7 +114,7 @@ export function sampleValue(schema: z.ZodType, options: SampleOptions = {}): unk
       return {};
     case "array": {
       const element = child(def, "element");
-      const count = Math.max(Number(bag.minimum ?? 0), defOf(element).type === "unknown" ? 0 : 1);
+      const count = Math.max(Number(constraintsOf(schema).minimum ?? 0), defOf(element).type === "unknown" ? 0 : 1);
       return Array.from({ length: count }, () => sampleValue(element, options));
     }
     case "object":

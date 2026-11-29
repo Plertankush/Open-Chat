@@ -107,8 +107,6 @@ export type Preferences = {
   reduceMotion: boolean;
   /** Stronger contrast between text and background. */
   highContrast: boolean;
-  /** Show a ring around the item picked with the keyboard. */
-  focusIndicators: boolean;
   /** Region used for formats. "auto" uses the device. */
   region: string;
   /** Time zone used for times. "auto" uses the device. */
@@ -145,7 +143,6 @@ export const DEFAULT_PREFERENCES: Preferences = {
   dateFormat: "auto",
   density: "comfortable",
   enterToSend: true,
-  focusIndicators: true,
   highContrast: false,
   notifyAccount: true,
   notifyAiLimit: true,

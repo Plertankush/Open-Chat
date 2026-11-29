@@ -5,12 +5,12 @@ import { usePreferences } from "@/hooks/use-preferences";
 
 /**
  * Copies the saved look onto <html> as data attributes, so the CSS in styles/accents.css and styles/display.css
- * can react to it: accent colour, text sizes, density, reduced motion, contrast and focus rings.
+ * can react to it: accent colour, text sizes, density, reduced motion, and contrast.
  * A value that is the default sets no attribute.
  */
 export function AppearanceSync() {
   const { preferences } = usePreferences();
-  const { accent, textSize, chatTextSize, codeTextSize, density, reduceMotion, highContrast, focusIndicators } =
+  const { accent, textSize, chatTextSize, codeTextSize, density, reduceMotion, highContrast } =
     preferences;
 
   useEffect(() => {
@@ -30,8 +30,7 @@ export function AppearanceSync() {
     set("density", density === "comfortable" ? undefined : density);
     set("reduceMotion", reduceMotion ? "true" : undefined);
     set("contrast", highContrast ? "high" : undefined);
-    set("focus", focusIndicators ? "visible" : undefined);
-  }, [accent, textSize, chatTextSize, codeTextSize, density, reduceMotion, highContrast, focusIndicators]);
+  }, [accent, textSize, chatTextSize, codeTextSize, density, reduceMotion, highContrast]);
 
   return null;
 }

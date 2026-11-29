@@ -2,6 +2,18 @@
 
 Open-source frontend for an AI-powered software-planning workspace: idea to requirements, architecture blueprint, risks, roadmap and developer handoff. It plans; it does not write or run code.
 
+**[Live preview](https://plertankush.github.io/Open-Chat/)**: open it in the browser, nothing to install.
+
+## Screenshots
+
+<p align="center">
+  <img src="screenshots/chat.png" alt="Chat with planning blocks" width="100%">
+</p>
+<p align="center">
+  <img src="screenshots/artifacts.png" alt="Artifacts workspace" width="49%">
+  <img src="screenshots/settings.png" alt="Settings" width="49%">
+</p>
+
 > **Status: frontend only.** There is no server, login, database or AI service. The chat answers with a placeholder reply and everything is saved in your browser (`localStorage` / IndexedDB). No environment variables are needed.
 
 ## Features
@@ -71,7 +83,17 @@ Components do not need to change.
 
 ## Deploying
 
-Works on Vercel out of the box (`vercel.json` sets the pnpm install and build commands). Commit `pnpm-lock.yaml` after the first `pnpm install`. Any host that runs Next.js will work too.
+**GitHub Pages (live preview).** The app runs fully in the browser, so it can be published as a static site. The workflow in `.github/workflows/pages.yml` builds it on every push to `main` and publishes it to `https://plertankush.github.io/Open-Chat/`. One-time setup: repo Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+
+To build the same static site locally:
+
+```bash
+GITHUB_PAGES=true pnpm build   # output goes to ./out
+```
+
+On the preview, opening a deep link directly (for example a chat URL) can show a 404 page. Start from the home page and navigate inside the app.
+
+**Vercel or any Next.js host.** Works out of the box (`vercel.json` sets the pnpm install and build commands). Commit `pnpm-lock.yaml` after the first `pnpm install`.
 
 ## Contributing
 

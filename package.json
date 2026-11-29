@@ -1,8 +1,17 @@
 {
-  "name": "planwise",
+  "name": "open-chat",
   "version": "0.1.0",
   "description": "Open-source frontend for an AI software-planning workspace: chat, artifacts, clusters, library and settings. Runs fully in the browser.",
+  "author": "Plert",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Plertankush/Open-Chat.git"
+  },
+  "homepage": "https://plertankush.github.io/Open-Chat/",
+  "bugs": {
+    "url": "https://github.com/Plertankush/Open-Chat/issues"
+  },
   "keywords": [
     "nextjs",
     "react",
@@ -23,7 +32,6 @@
     "test": "vitest run"
   },
   "dependencies": {
-    "@ai-sdk/provider": "^4.0.2",
     "@ai-sdk/react": "4.0.16",
     "@codemirror/lang-python": "^6.2.1",
     "@codemirror/state": "^6.7.0",
@@ -80,10 +88,8 @@
     "@biomejs/biome": "2.5.2",
     "@tailwindcss/postcss": "^4.3.2",
     "@tailwindcss/typography": "^0.5.20",
-    "@types/d3-scale": "^4.0.9",
     "@types/node": "^24.13.2",
     "@types/papaparse": "^5.5.2",
-    "@types/pdf-parse": "^1.1.5",
     "@types/react": "^18",
     "@types/react-dom": "^18",
     "@types/sql.js": "^1.4.9",
