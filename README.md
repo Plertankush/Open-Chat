@@ -2,7 +2,7 @@
 
 Open-source frontend for an AI chat app: chat, artifacts, clusters, library and settings. It runs fully in the browser.
 
-**[Live preview](https://plertankush.github.io/Open-Chat/)**: open it in the browser, nothing to install.
+**[Live preview](https://planwise-delta.vercel.app/)**: open it in the browser, nothing to install.
 
 ## Screenshots
 
