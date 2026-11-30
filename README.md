@@ -7,11 +7,11 @@ Open-source frontend for an AI chat app: chat, artifacts, clusters, library and 
 ## Screenshots
 
 <p align="center">
-  <img src="screenshots/chat.png" alt="Chat with rich blocks" width="100%">
+  <img src="screenshots/planwise-chat.webp" alt="Chat with rich blocks" width="100%">
 </p>
 <p align="center">
-  <img src="screenshots/artifacts.png" alt="Artifacts workspace" width="49%">
-  <img src="screenshots/settings.png" alt="Settings" width="49%">
+  <img src="screenshots/planwise-sidebar.webp" alt="Sidebar" width="49%">
+  <img src="screenshots/planwise-settings.webp" alt="Settings page" width="49%">
 </p>
 
 > **Status: frontend only.** There is no server, login, database or AI service. The chat answers with a placeholder reply and everything is saved in your browser (`localStorage` / IndexedDB). No environment variables are needed.
