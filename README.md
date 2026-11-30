@@ -4,15 +4,22 @@ Open-source frontend for an AI chat app: chat, artifacts, clusters, library and 
 
 **[Live preview](https://planwise-delta.vercel.app/)**: open it in the browser, nothing to install.
 
+
 ## Screenshots
 
-<p align="center">
-  <img src="screenshots/planwise-chat.webp" alt="Chat with rich blocks" width="100%">
-</p>
-<p align="center">
-  <img src="screenshots/planwise-sidebar.webp" alt="Sidebar" width="49%">
-  <img src="screenshots/planwise-settings.webp" alt="Settings page" width="49%">
-</p>
+<table>
+  <tr>
+    <td width="33.33%" align="center">
+      <img src="screenshots/planwise-chat.webp" alt="Chat with rich blocks" width="100%" style="border: 1px solid #333;         border-radius: 8px;">
+    </td>
+    <td width="33.33%" align="center">
+      <img src="screenshots/planwise-sidebar.webp" alt="Sidebar" width="100%" style="border: 1px solid #333; border-            radius: 8px;">
+    </td>
+    <td width="33.33%" align="center">
+      <img src="screenshots/planwise-settings.webp" alt="Settings page" width="100%" style="border: 1px solid #333;             border-radius: 8px;">
+    </td>
+  </tr>
+</table>
 
 > **Status: frontend only.** There is no server, login, database or AI service. The chat answers with a placeholder reply and everything is saved in your browser (`localStorage` / IndexedDB). No environment variables are needed.
 
@@ -81,9 +88,7 @@ The app talks to `/api/*` through `apiFetch` in `lib/api/client.ts`, which is an
 
 Components do not need to change.
 
-## Deploying
-
-**GitHub Pages (live preview).** The app runs fully in the browser, so it can be published as a static site. The workflow in `.github/workflows/pages.yml` builds it on every push to `main` and publishes it to `https://plertankush.github.io/Open-Chat/`. One-time setup: repo Settings > Pages > Build and deployment > Source: **GitHub Actions**.
+**GitHub Actions**.
 
 To build the same static site locally:
 
