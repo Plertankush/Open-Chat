@@ -16,3 +16,5 @@ Each is permissively licensed (MIT or Apache-2.0); the licence text stays with t
 | prosemirror-diff | `lib/editor/diff.js` (modified) | https://github.com/hamflx/prosemirror-diff | MIT |
 
 All other dependencies are listed in `package.json`, each under its own licence.
+
+Product and company names that appear in this repository belong to their owners. Their use does not imply affiliation or endorsement.

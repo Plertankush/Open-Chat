@@ -1,21 +1,12 @@
 import type { NextConfig } from "next";
 
-/**
- * Two ways to build:
- * - Normal (default): `pnpm dev` / `pnpm build`. Optional BASE_PATH=/app serves the app from a sub-path.
- * - GitHub Pages preview: GITHUB_PAGES=true pnpm build. Makes a static site in `out/` under /Open-Chat.
- *   The app runs fully in the browser, so no server is needed.
- */
-const isPages = process.env.GITHUB_PAGES === "true";
-const basePath = isPages ? "/Open-Chat" : (process.env.BASE_PATH ?? "");
+/** Optional sub-path to serve the app from (for example BASE_PATH=/app). Leave empty to serve from the root. */
+const basePath = process.env.BASE_PATH ?? "";
 
 const nextConfig: NextConfig = {
-  ...(isPages
-    ? { output: "export", trailingSlash: true }
-    : {}),
-  ...(basePath ? { basePath } : {}),
-  ...(basePath && !isPages
+  ...(basePath
     ? {
+        basePath,
         redirects: async () => [
           {
             basePath: false,
@@ -26,7 +17,7 @@ const nextConfig: NextConfig = {
         ],
       }
     : {}),
-  cacheComponents: !isPages,
+  cacheComponents: true,
   typescript: { ignoreBuildErrors: true },
   devIndicators: false,
   env: {
@@ -34,17 +25,12 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BASE_PATH: basePath,
     NEXT_PUBLIC_BUILD_SHA: process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 7) ?? "",
   },
-  experimental: isPages
-    ? {}
-    : {
-        appNewScrollHandler: true,
-        cachedNavigations: true,
-        inlineCss: true,
-        prefetchInlining: true,
-        turbopackFileSystemCacheForDev: true,
-      },
-  images: {
-    unoptimized: isPages,
+  experimental: {
+    appNewScrollHandler: true,
+    cachedNavigations: true,
+    inlineCss: true,
+    prefetchInlining: true,
+    turbopackFileSystemCacheForDev: true,
   },
   logging: {
     fetches: {

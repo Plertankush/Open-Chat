@@ -9,13 +9,45 @@ import { TooltipProvider } from "@/components/ui/tooltip";
 
 import "./globals.css";
 
+const SITE_URL = process.env.NEXT_PUBLIC_APP_URL ?? "https://planwise-delta.vercel.app";
+const SITE_DESCRIPTION =
+  "Planwise is an open-source, ready-made chat UI and UX for AI-style apps: chat, artifacts, clusters, skills, library and settings. Built with Next.js, React, TypeScript and Tailwind CSS.";
+
 export const metadata: Metadata = {
-  description:
-    "A frontend for AI chat: chat, artifacts, clusters, library and settings.",
-  metadataBase: new URL(
-    process.env.NEXT_PUBLIC_APP_URL ?? "http://localhost:3000"
-  ),
-  title: "Planwise",
+  alternates: { canonical: "/" },
+  applicationName: "Planwise",
+  authors: [{ name: "Plert", url: "https://github.com/Plertankush" }],
+  creator: "Plert",
+  description: SITE_DESCRIPTION,
+  keywords: [
+    "AI chat UI",
+    "chat interface template",
+    "Next.js chat template",
+    "React chat UI",
+    "chatbot frontend",
+    "Tailwind CSS",
+    "shadcn/ui",
+    "open source",
+    "dark mode",
+  ],
+  metadataBase: new URL(SITE_URL),
+  openGraph: {
+    description: SITE_DESCRIPTION,
+    siteName: "Planwise",
+    title: "Planwise: open-source chat UI and UX for AI-style apps",
+    type: "website",
+    url: "/",
+  },
+  robots: { follow: true, index: true },
+  title: {
+    default: "Planwise: open-source chat UI and UX for AI-style apps",
+    template: "%s | Planwise",
+  },
+  twitter: {
+    card: "summary_large_image",
+    description: SITE_DESCRIPTION,
+    title: "Planwise: open-source chat UI and UX for AI-style apps",
+  },
 };
 
 export const viewport = {

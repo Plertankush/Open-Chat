@@ -1,24 +1,29 @@
 {
   "name": "open-chat",
   "version": "0.1.0",
-  "description": "Open-source frontend for an AI chat app: chat, artifacts, clusters, library and settings. Runs fully in the browser.",
+  "description": "Ready-made chat UI and UX for AI-style apps: chat, artifacts, clusters, skills, library and settings.",
   "author": "Plert",
   "license": "Apache-2.0",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Plertankush/Open-Chat.git"
   },
-  "homepage": "https://plertankush.github.io/Open-Chat/",
+  "homepage": "https://planwise-delta.vercel.app",
   "bugs": {
     "url": "https://github.com/Plertankush/Open-Chat/issues"
   },
   "keywords": [
     "nextjs",
     "react",
-    "ai",
+    "typescript",
+    "tailwindcss",
+    "shadcn-ui",
     "chat-ui",
+    "ai-chat",
+    "chatbot-ui",
     "frontend",
-    "tailwindcss"
+    "template",
+    "dark-mode"
   ],
   "private": true,
   "scripts": {
